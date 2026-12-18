@@ -15,3 +15,8 @@ tape("d3.tileWrap([x, y, z]) can wrap in x and y", test => {
   test.deepEqual(d3.tileWrap([-1, -1, 1]), [1, 1, 1]);
   test.deepEqual(d3.tileWrap([-1, -1, 2]), [3, 3, 2]);
 });
+
+tape("tileWrap uses the full grid at zoom 31 and above", test => {
+  test.deepEqual(d3.tileWrap([-1, -1, 31]), [2147483647, 2147483647, 31]);
+  test.deepEqual(d3.tileWrap([1, 2, 32]), [1, 2, 32]);
+});

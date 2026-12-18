@@ -174,3 +174,9 @@ tape("tile.clamp(…) disables both clamps", test => {
 tape("tile(…) observes the clamp", test => {
   test.deepEqual(d3.tile().scale(256).translate([0, 0]).size([256, 256]).clamp(false)(), Object.assign([[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]], {translate: [-0.5, -0.5], scale: 256}));
 });
+
+tape("tile keeps clamped tiles at zoom 31", test => {
+  const k = 256 * Math.pow(2, 31);
+  const tiles = d3.tile().size([256, 256])({x: k / 2, y: k / 2, k});
+  test.deepEqual(tiles.slice(), [[0, 0, 31]]);
+});
